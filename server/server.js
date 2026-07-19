@@ -21,7 +21,9 @@ import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 dotenv.config();
-connectDB();
+connectDB().catch((err) => {
+  console.log("MongoDB error:", err.message);
+});
 
 const app = express();
 
