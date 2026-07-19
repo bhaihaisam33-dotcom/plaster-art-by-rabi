@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme tokens ────────────────────────────────────────────────────── */
+:root {
+  --c-plaster:      250 250 252;
+  --c-plaster-deep: 237 237 243;
+  --c-mold:         17 17 24;
+  --c-mold-soft:    38 38 51;
+  --c-clay-text:    63 63 70;
+  --c-clay-muted:   113 113 126;
+}
+.dark {
+  --c-plaster:      12 12 18;
+  --c-plaster-deep: 23 23 32;
+  --c-mold:         245 245 248;
+  --c-mold-soft:    222 222 232;
+  --c-clay-text:    200 200 211;
+  --c-clay-muted:   148 148 163;
+}
+
+/* ─── Base ────────────────────────────────────────────────────────────── */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-plaster text-clay-text font-body antialiased transition-colors duration-300;
+  }
+  h1,h2,h3,h4 { @apply font-display text-mold; }
+  ::selection  { background-color:#5B4FE8; color:#F6F6FA; }
+  :focus-visible {
+    outline: 2px solid #5B4FE8;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ─── Components ──────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Layout */
+  .container-px { @apply px-4 sm:px-6 lg:px-10 xl:px-16; }
+  .section-py   { @apply py-10 md:py-16; }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 font-body
+           font-semibold text-sm rounded-organic-sm transition-all duration-200
+           ease-out select-none;
+  }
+  /* Primary: dark background — inverts against page in both light/dark */
+  .btn-primary {
+    @apply btn bg-mold text-plaster hover:bg-mold-soft active:scale-95;
+  }
+  /* Bronze/indigo accent — main CTA */
+  .btn-bronze {
+    @apply btn bg-bronze text-bone hover:bg-bronze-dark active:scale-95;
+  }
+  /* Ghost: translucent surface */
+  .btn-ghost {
+    @apply btn bg-plaster-deep/60 border border-mold/15 text-mold
+           hover:bg-plaster-deep active:scale-95;
+  }
+  /* Outline */
+  .btn-outline {
+    @apply btn bg-transparent border border-mold/25 text-mold
+           hover:border-mold hover:bg-plaster-deep active:scale-95;
+  }
+  .btn-sm { @apply px-3.5 py-1.5 text-xs; }
+
+  /* ── Cards ── */
+  /* Standard card: rounded border surface — no hover lift by default so
+     table rows and non-interactive cards stay flat; add .card-hover if lift
+     is needed (e.g. stat cards in admin) */
+  .card-relief {
+    @apply bg-plaster-deep/60 border border-mold/10 rounded-organic
+           shadow-relief-sm transition-all duration-300;
+  }
+  .card-relief:hover { @apply shadow-relief border-bronze/20; }
+
+  /* ── Glass ── */
+  .glass {
+    @apply bg-plaster/80 backdrop-blur-glass border border-mold/10 shadow-glass;
+  }
+  .glass-dark {
+    @apply bg-ebony/80 backdrop-blur-glass border border-bone/10 text-bone shadow-glass;
+  }
+
+  /* ── Form fields ── */
+  .field-label {
+    @apply block text-[11px] font-semibold uppercase tracking-widest
+           text-clay-muted mb-1.5;
+  }
+  .field-input {
+    @apply w-full px-3.5 py-2.5 text-sm rounded-organic-sm bg-plaster-deep/60
+           border border-mold/15 text-mold placeholder:text-clay-muted/60
+           focus:bg-plaster-deep focus:border-bronze outline-none
+           transition-colors duration-200;
+  }
+  .field-textarea { @apply field-input resize-none; }
+
+  /* ── Misc ── */
+  .hairline  { @apply h-px bg-mold/10 w-full; }
+  .chip {
+    @apply font-mono text-[10px] uppercase tracking-wider
+           px-2 py-0.5 rounded-full bg-mold/10 text-clay-text;
+  }
+  .skeleton {
+    @apply rounded-organic-sm bg-gradient-to-r
+           from-plaster-deep via-plaster/50 to-plaster-deep
+           bg-[length:200%_100%] animate-shimmer;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 font-mono text-[10px]
+           uppercase tracking-[0.2em] text-bronze-dark;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply w-1.5 h-1.5 rounded-full bg-bronze inline-block;
+  }
+
+  /* ── Theme toggle ── */
+  .theme-toggle {
+    @apply relative w-10 h-5 rounded-full bg-mold/15 border border-mold/15
+           transition-colors duration-300 shrink-0 cursor-pointer;
+  }
+  .theme-toggle-thumb {
+    @apply absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-bronze
+           shadow-relief-sm transition-transform duration-300
+           flex items-center justify-center text-[9px] text-bone;
+  }
+
+  /* ── Scrollbar (thin, themed) ── */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-mold)/20%) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--c-mold)/20%);
+    border-radius: 99px;
+  }
+}
+
+/* ─── Utilities ───────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
+
+/* ─── Reduced motion ──────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
